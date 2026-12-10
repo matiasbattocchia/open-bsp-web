@@ -46,23 +46,23 @@
 <main>
   <a class="back" href="/">← Back to OpenBSP</a>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: December 1, 2026</p>
+  <p class="updated">Last updated: December 10, 2026</p>
 
   <p>This policy describes how the hosted version of OpenBSP at <a href="https://web.openbsp.dev">web.openbsp.dev</a> handles your data. If you self-host OpenBSP, this policy does not apply — you control your own deployment.</p>
 
   <h2>What we collect</h2>
   <ul>
-    <li><strong>Account information</strong> — When you sign in with Google, we receive your email address, name, and profile picture.</li>
+    <li><strong>Account information</strong> — When you sign in with Google or GitHub, we receive your email address, name, and profile picture.</li>
     <li><strong>Organization data</strong> — Any organizations, contacts, agents, templates, API keys, and webhooks you create.</li>
-    <li><strong>WhatsApp messages</strong> — Messages sent and received through WhatsApp accounts you connect, including text, media, and metadata (sender, timestamp, delivery status).</li>
+    <li><strong>Messages</strong> — Messages sent and received through the accounts you connect (WhatsApp, WhatsApp Web, Instagram, TikTok and Slack), including text, media, and metadata (sender, timestamp, delivery status), and the contacts' names and pictures as those services share them.</li>
     <li><strong>Billing information</strong> — If you subscribe to a paid plan, Paddle collects your payment details. We receive your name, email, country, plan and payment status, but never your full card details.</li>
     <li><strong>Usage data</strong> — Logs of API calls, Edge Function invocations, and billing events for operating the service.</li>
   </ul>
 
   <h2>How we use it</h2>
   <ul>
-    <li>Routing WhatsApp messages between Meta's WhatsApp Business API and your AI agents or team members.</li>
-    <li>Storing your conversations so you can access them from the web interface.</li>
+    <li>Routing messages between the services you connect and your AI agents or team members.</li>
+    <li>Storing your conversations so you can access them from the web interface and the API.</li>
     <li>Billing and usage reporting.</li>
     <li>Troubleshooting and security.</li>
   </ul>
@@ -70,25 +70,41 @@
   <h2>Third parties</h2>
   <p>We use the following processors to operate the service:</p>
   <ul>
-    <li><strong>Supabase</strong> — hosts the database, authentication, and Edge Functions.</li>
-    <li><strong>Meta (WhatsApp)</strong> — delivers messages to and from your WhatsApp accounts.</li>
+    <li><strong>Supabase</strong> — hosts the database, file storage, authentication, and Edge Functions, on AWS in the United States (us-east-1).</li>
+    <li><strong>Meta (WhatsApp, Instagram), TikTok and Slack</strong> — deliver messages to and from the accounts you connect.</li>
+    <li><strong>Zeabur</strong> — hosts the WhatsApp Web bridge, which keeps a linked device's session and passes its messages through.</li>
     <li><strong>Google</strong> — provides sign-in and, optionally, Gemini-based media preprocessing for accounts that enable it.</li>
+    <li><strong>GitHub</strong> — provides sign-in.</li>
+    <li><strong>Resend</strong> — sends our emails, such as invitations and notices.</li>
     <li><strong>Paddle</strong> — processes payments for paid plans as our Merchant of Record, under <a href="https://www.paddle.com/legal/privacy">its own privacy policy</a>.</li>
-    <li><strong>LLM providers</strong> (OpenAI, Anthropic, Google, Groq, etc.) — only when you configure an AI agent to use them. Messages sent to those providers are subject to their own privacy terms.</li>
+    <li><strong>LLM providers</strong> (OpenAI, Anthropic, Google, Groq, etc.) — when an AI agent uses them: with your own key, or with ours when the agent runs on OpenBSP credits. Messages sent to those providers are subject to their own privacy terms.</li>
+  </ul>
+
+  <h2>How we protect it</h2>
+  <ul>
+    <li>Each organization's data is kept apart by row-level security in the database.</li>
+    <li>Account tokens, AI keys and webhook secrets are stored encrypted, and API keys only as hashes.</li>
+    <li>Webhooks are signed and sent over HTTPS only.</li>
+    <li>Data is encrypted in transit and at rest.</li>
   </ul>
 
   <h2>Your rights</h2>
   <ul>
-    <li><strong>Access</strong> — Your data is available through the web interface at any time.</li>
-    <li><strong>Export</strong> — You can export your data via the REST API.</li>
-    <li><strong>Deletion</strong> — You can delete your organization at any time, which removes associated contacts, conversations, and messages. Request full account deletion by contacting us.</li>
+    <li><strong>Access</strong> — Your data is available through the web interface and the REST API at any time.</li>
+    <li><strong>Export</strong> — Everything you can see is readable as JSON through the REST API, and every file through storage.</li>
+    <li><strong>Deletion</strong> — An owner can delete an organization once its accounts are disconnected. Its contacts, conversations, messages and files are then deleted in the background, usually within hours. Its invoices and payment records are kept, as tax law requires. Admins can also delete a single account, with its history, or erase a contact: the messages exchanged with that person are deleted, and a record of the request is kept. Request deletion of your sign-in account by contacting us.</li>
   </ul>
 
   <h2>Cookies</h2>
   <p>We use session cookies for authentication. We do not use tracking or advertising cookies.</p>
 
   <h2>Data retention</h2>
-  <p>Data is retained for as long as your account is active. Deleted data is removed from active databases immediately; backups may retain data for up to 30 days.</p>
+  <ul>
+    <li>Messages and logs are kept for the organization's retention period, which its admins set: 90 days for a new organization, and at most 365 days. Older messages are deleted, with their files once no other message holds them.</li>
+    <li>An organization with no connected account, no member signing in and no paid plan for 90 days is deleted.</li>
+    <li>Deleted data is removed from the active database in the background, usually within hours; backups may keep it for up to 30 days.</li>
+    <li>Billing records are kept for as long as the law requires.</li>
+  </ul>
 
   <h2>Contact</h2>
   <p>The Service is operated by Diego Parma. For privacy questions, write to <a href="mailto:support@openbsp.dev">support@openbsp.dev</a>, or reach us through the <a href="https://chat.whatsapp.com/Ch6AwZizSDt5quzHodcYh5">WhatsApp Community</a> or by opening an issue on <a href="https://github.com/matiasbattocchia/open-bsp-api/issues">GitHub</a>.</p>
