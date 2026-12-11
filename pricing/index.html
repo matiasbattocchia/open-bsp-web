@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pricing — OpenBSP</title>
-<meta name="description" content="OpenBSP pricing: free to self-host, simple monthly plans for the hosted version.">
+<meta name="description" content="OpenBSP pricing: a free plan and Starter, Pro and Business monthly plans for the hosted version; free to self-host.">
 <style>
   :root {
     --primary: #C26A3D;
@@ -37,29 +37,17 @@
   .back { display: inline-block; margin-bottom: 24px; color: var(--muted); text-decoration: none; font-size: 14px; }
   .back:hover { color: var(--primary); }
 
-  .plans {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin: 16px 0;
-  }
-  @media (max-width: 720px) { .plans { grid-template-columns: 1fr; } }
-  .plan {
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-  }
-  .plan.featured { border-color: var(--primary); }
-  .plan h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
-  .plan .who { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
-  .plan .price { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
-  .plan .unit { font-size: 14px; color: var(--muted); margin: 0 0 16px; }
-  .plan ul { padding-left: 18px; margin: 0 0 20px; font-size: 14px; flex: 1; }
-  .plan li { margin-bottom: 6px; }
+  .plans-scroll { overflow-x: auto; margin: 16px 0; }
+  table.plans { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; }
+  .plans th, .plans td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  .plans thead th { font-size: 16px; font-weight: 600; border-bottom-color: var(--fg); }
+  .plans thead .price { display: block; font-size: 24px; letter-spacing: -0.02em; margin-top: 4px; }
+  .plans thead .per { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .plans tbody th { font-weight: 500; color: var(--muted); }
+  .plans td, .plans thead th { white-space: nowrap; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .cta {
-    display: block;
+    display: inline-block;
     text-align: center;
     padding: 10px 16px;
     background: var(--primary);
@@ -68,8 +56,6 @@
     text-decoration: none;
     font-weight: 500;
   }
-  .cta.secondary { background: transparent; color: var(--fg); border: 1px solid var(--border); }
-  .cta.secondary:hover { border-color: var(--primary); }
 
   dl { margin: 16px 0; }
   dt { font-weight: 600; margin-top: 20px; }
@@ -84,66 +70,59 @@
 <main>
   <a class="back" href="/">← Back to OpenBSP</a>
   <h1>Pricing</h1>
-  <p class="tagline">Free to self-host. A flat monthly price per WhatsApp number if you'd rather we run it for you.</p>
+  <p class="tagline">The hosted version at web.openbsp.dev has a free plan and three monthly plans. Every plan has the web inbox, REST API, webhooks, AI agents, the MCP server and unlimited team members.</p>
 
-  <div class="plans">
-    <div class="plan">
-      <h3>Self-hosted</h3>
-      <p class="who">Run it on your own Supabase project.</p>
-      <p class="price">$0</p>
-      <p class="unit">forever</p>
-      <ul>
-        <li>Full source code (Unlicense)</li>
-        <li>Unlimited numbers and messages</li>
-        <li>Community support</li>
-      </ul>
-      <a class="cta secondary" href="https://github.com/matiasbattocchia/open-bsp-api">View on GitHub</a>
-    </div>
-
-    <div class="plan featured">
-      <h3>Hosted</h3>
-      <p class="who">For businesses running their own WhatsApp.</p>
-      <p class="price">$15</p>
-      <p class="unit">USD per WhatsApp number / month</p>
-      <ul>
-        <li>Managed hosting at web.openbsp.dev</li>
-        <li>Web inbox, REST API and webhooks</li>
-        <li>AI agents and MCP server</li>
-        <li>Unlimited team members</li>
-        <li>Email and WhatsApp support</li>
-      </ul>
-      <a class="cta" href="https://web.openbsp.dev">Get started</a>
-    </div>
-
-    <div class="plan">
-      <h3>Agencies</h3>
-      <p class="who">For teams managing WhatsApp for several clients.</p>
-      <p class="price">$10</p>
-      <p class="unit">USD per WhatsApp number / month, from 3 numbers</p>
-      <ul>
-        <li>Everything in Hosted</li>
-        <li>Multiple client organizations</li>
-        <li>One consolidated invoice</li>
-      </ul>
-      <a class="cta secondary" href="https://web.openbsp.dev">Get started</a>
-    </div>
+  <div class="plans-scroll">
+    <table class="plans">
+      <caption class="visually-hidden">Hosted plans at web.openbsp.dev</caption>
+      <thead>
+        <tr>
+          <td></td>
+          <th scope="col">Free<span class="price">$0</span></th>
+          <th scope="col">Starter<span class="price">$5 <span class="per">/ month</span></span></th>
+          <th scope="col">Pro<span class="price">$20 <span class="per">/ month</span></span></th>
+          <th scope="col">Business<span class="price">$99 <span class="per">/ month</span></span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Messages included</th><td>5,000 / month</td><td>15,000 / month</td><td>100,000 / month</td><td>750,000 / month</td></tr>
+        <tr><th scope="row">Extra messages</th><td>None</td><td>$0.001 each</td><td>$0.0006 each</td><td>$0.0004 each</td></tr>
+        <tr><th scope="row">Messages, up to</th><td>5,000 / month</td><td>50,000 / month</td><td>300,000 / month</td><td>2,000,000 / month</td></tr>
+        <tr><th scope="row">Storage included</th><td>1 GB</td><td>10 GB</td><td>50 GB</td><td>250 GB</td></tr>
+        <tr><th scope="row">Extra storage</th><td>None</td><td>$0.10 / GB</td><td>$0.06 / GB</td><td>$0.04 / GB</td></tr>
+        <tr><th scope="row">Storage, up to</th><td>1 GB</td><td>25 GB</td><td>250 GB</td><td>1,000 GB</td></tr>
+        <tr><th scope="row">Connected accounts</th><td>3</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
+        <tr><th scope="row">Conversations</th><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
+        <tr><th scope="row">AI credits</th><td>$1, once</td><td>None</td><td>None</td><td>None</td></tr>
+      </tbody>
+    </table>
   </div>
 
-  <p><small>Prices in US dollars, billed monthly. Applicable taxes are calculated at checkout.</small></p>
+  <p><small>Prices in US dollars. Plans are billed monthly in advance; extra messages and storage are billed for the month they were used. Applicable taxes are calculated at checkout.</small></p>
+  <p><a class="cta" href="https://web.openbsp.dev">Start free</a></p>
 
   <h2>Questions</h2>
   <dl>
+    <dt>What counts as a message?</dt>
+    <dd>Every message sent or received, on every channel, including what you send from the phone. Chat history imported when you connect an account doesn't count.</dd>
+
+    <dt>What happens at a plan's limit?</dt>
+    <dd>Sending pauses until the next month or a plan change; receiving never stops. At the storage limit, new files are no longer stored.</dd>
+
+    <dt>What are AI credits for?</dt>
+    <dd>AI agents that use the built-in models spend them. Agents with your own provider key don't.</dd>
+
     <dt>Are Meta's WhatsApp fees included?</dt>
     <dd>No. Meta charges for business-initiated conversations (templates) at its own rates, and those fees are billed separately. Replying to customers within the 24-hour window is free on Meta's side.</dd>
+
+    <dt>Can I change plans or cancel anytime?</dt>
+    <dd>Yes. An upgrade applies at once, charged for the rest of the month. A downgrade, or moving back to Free, applies on the 1st of the next month, and you keep your plan until then. See our <a href="/refund-policy">Refund Policy</a> for the 14-day money-back guarantee.</dd>
 
     <dt>Who processes the payment?</dt>
     <dd>Our order process is conducted by our online reseller <a href="https://www.paddle.com">Paddle.com</a>, which is the Merchant of Record for all our orders and handles invoices, taxes and refunds.</dd>
 
-    <dt>Can I cancel anytime?</dt>
-    <dd>Yes. Cancel whenever you want and keep access until the end of the month you paid for. See our <a href="/refund-policy">Refund Policy</a> for the 14-day money-back guarantee.</dd>
-
-    <dt>Is there a message limit?</dt>
-    <dd>No per-message markup and no message caps under normal use. If your volume is unusually high, we'll reach out before anything changes.</dd>
+    <dt>Can I run it myself?</dt>
+    <dd>Yes, with no plan and no limits. The code is free (Unlicense) and runs on your own Supabase project: <a href="https://github.com/matiasbattocchia/open-bsp-api">view it on GitHub</a>.</dd>
   </dl>
 
   <footer>

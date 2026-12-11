@@ -62,17 +62,9 @@
   // Client-side token: public by design (Paddle > Developer tools > Authentication).
   var PADDLE_CLIENT_TOKEN = "live_bfd8bc3e2bfa8ae3620662d09ef";
 
-  // Plan links: /pay?plan=hosted or /pay?plan=agencies&numbers=6
-  var PLANS = {
-    hosted:   { priceId: "pri_01m8w7yvavg69qdfm6vjq64be1", min: 1 },
-    agencies: { priceId: "pri_01m8w7zv7j1f4mv1jj31tn97kc", min: 3 }
-  };
-
   var status = document.getElementById("status");
   var params = new URLSearchParams(location.search);
   var hasTransaction = params.has("_ptxn");
-  var plan = PLANS[params.get("plan")];
-  var numbers = Math.max(plan ? plan.min : 1, parseInt(params.get("numbers"), 10) || 0);
 
   Paddle.Initialize({
     token: PADDLE_CLIENT_TOKEN,
@@ -85,9 +77,7 @@
     }
   });
 
-  if (!hasTransaction && plan) {
-    Paddle.Checkout.open({ items: [{ priceId: plan.priceId, quantity: numbers }] });
-  } else if (!hasTransaction) {
+  if (!hasTransaction) {
     status.innerHTML = 'This page opens payment links sent by OpenBSP. See <a href="/pricing">pricing</a> to get started.';
   }
 </script>
