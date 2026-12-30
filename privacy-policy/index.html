@@ -54,7 +54,7 @@
   <ul>
     <li><strong>Account information</strong> — When you sign in with Google or GitHub, we receive your email address, name, and profile picture.</li>
     <li><strong>Organization data</strong> — Any organizations, contacts, agents, templates, API keys, and webhooks you create.</li>
-    <li><strong>Messages</strong> — Messages sent and received through the accounts you connect (WhatsApp, WhatsApp Web, Instagram, TikTok and Slack), including text, media, and metadata (sender, timestamp, delivery status), and the contacts' names and pictures as those services share them.</li>
+    <li><strong>Messages</strong> — Messages sent and received through the accounts you connect (WhatsApp, WhatsApp Web, Instagram, TikTok, Telegram and Slack), including text, media, and metadata (sender, timestamp, delivery status), and the contacts' names and pictures as those services share them.</li>
     <li><strong>Billing information</strong> — If you subscribe to a paid plan, Dodo Payments collects your payment details. We receive your name, email, country, plan and payment status, but never your full card details.</li>
     <li><strong>Usage data</strong> — Logs of API calls, Edge Function invocations, and billing events for operating the service.</li>
   </ul>
@@ -71,8 +71,8 @@
   <p>We use the following processors to operate the service:</p>
   <ul>
     <li><strong>Supabase</strong> — hosts the database, file storage, authentication, and Edge Functions, on AWS in the United States (us-east-1).</li>
-    <li><strong>Meta (WhatsApp, Instagram), TikTok and Slack</strong> — deliver messages to and from the accounts you connect.</li>
-    <li><strong>Zeabur</strong> — hosts the WhatsApp Web bridge, which keeps a linked device's session and passes its messages through.</li>
+    <li><strong>Meta (WhatsApp, Instagram), TikTok, Telegram and Slack</strong> — deliver messages to and from the accounts you connect.</li>
+    <li><strong>Tencent Cloud</strong> — hosts the WhatsApp Web and Telegram bridges, on a server in the United States (Virginia). They keep those accounts connected and pass their messages through.</li>
     <li><strong>Google</strong> — provides sign-in and, optionally, Gemini-based media preprocessing for accounts that enable it.</li>
     <li><strong>GitHub</strong> — provides sign-in.</li>
     <li><strong>Resend</strong> — sends our emails, such as invitations and notices.</li>
@@ -107,7 +107,7 @@
   </ul>
 
   <h2>Contact</h2>
-  <p>The Service is operated by Diego Parma. For privacy questions, write to <a href="mailto:support@openbsp.dev">support@openbsp.dev</a>, or reach us through the <a href="https://chat.whatsapp.com/Ch6AwZizSDt5quzHodcYh5">WhatsApp Community</a> or by opening an issue on <a href="https://github.com/matiasbattocchia/open-bsp-api/issues">GitHub</a>.</p>
+  <p>The Service is operated by Matías Battocchia. For privacy questions, write to <a href="mailto:support@openbsp.dev">support@openbsp.dev</a>, or reach us through the <a href="https://chat.whatsapp.com/Ch6AwZizSDt5quzHodcYh5">WhatsApp Community</a> or by opening an issue on <a href="https://github.com/matiasbattocchia/open-bsp-api/issues">GitHub</a>.</p>
 
   <h2>Changes</h2>
   <p>We may update this policy. Material changes will be announced in the community channel.</p>
