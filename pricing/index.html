@@ -1,139 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pricing — OpenBSP</title>
-<meta name="description" content="OpenBSP pricing: a free plan and Pro, $9 a month, for the hosted version; free to self-host.">
-<style>
-  :root {
-    --primary: #C26A3D;
-    --fg: #1a1a1a;
-    --muted: #666;
-    --bg: #fafafa;
-    --border: #e5e5e5;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --fg: #f0f0f0; --muted: #999; --bg: #0f0f0f; --border: #2a2a2a; }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: var(--fg);
-    background: var(--bg);
-    line-height: 1.6;
-  }
-  main {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 60px 24px 40px;
-  }
-  h1 { font-size: 40px; margin: 0 0 8px; letter-spacing: -0.02em; color: var(--primary); }
-  h2 { font-size: 22px; margin: 48px 0 16px; letter-spacing: -0.01em; }
-  .tagline { font-size: 18px; color: var(--muted); margin: 0 0 32px; }
-  p, ul { font-size: 16px; }
-  a { color: var(--primary); }
-  .back { display: inline-block; margin-bottom: 24px; color: var(--muted); text-decoration: none; font-size: 14px; }
-  .back:hover { color: var(--primary); }
-
-  .plans-scroll { overflow-x: auto; margin: 16px 0; }
-  table.plans { width: 100%; min-width: 420px; border-collapse: collapse; font-size: 14px; }
-  .plans th, .plans td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-  .plans thead th { font-size: 16px; font-weight: 600; border-bottom-color: var(--fg); }
-  .plans thead .price { display: block; font-size: 24px; letter-spacing: -0.02em; margin-top: 4px; }
-  .plans thead .per { font-size: 13px; font-weight: 400; color: var(--muted); }
-  .plans tbody th { font-weight: 500; color: var(--muted); }
-  .plans td, .plans thead th { white-space: nowrap; }
-  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .cta {
-    display: inline-block;
-    text-align: center;
-    padding: 10px 16px;
-    background: var(--primary);
-    color: white;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 500;
-  }
-
-  dl { margin: 16px 0; }
-  dt { font-weight: 600; margin-top: 20px; }
-  dd { margin: 4px 0 0; color: var(--muted); }
-
-  footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
-  footer a { color: var(--muted); }
-  small { color: var(--muted); font-size: 13px; }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pricing — OpenBSP</title>
+  <meta name="description" content="OpenBSP pricing: a free plan and Pro, $9 a month, for the hosted version; free to self-host.">
+  <meta name="theme-color" content="#140a28" />
+  {{>icon}}
+  <link rel="stylesheet" href="/src/paper.css" />
 </head>
 <body>
-<main>
-  <a class="back" href="/">← Back to OpenBSP</a>
-  <h1>Pricing</h1>
-  <p class="tagline">The hosted version at web.openbsp.dev has a free plan and a monthly plan, Pro. Both have the web inbox, REST API, webhooks, AI agents, the MCP server and unlimited team members.</p>
+  {{>bar}}
+  <canvas class="place" data-scene="home" aria-hidden="true"></canvas>
+  <main>
+    <h1>Pricing</h1>
+    <section>
+    <p class="tagline">The hosted version at web.openbsp.dev has a free plan and a monthly plan, Pro. Both have the web inbox, REST API, webhooks, AI agents, the MCP server and unlimited team members.</p>
 
-  <div class="plans-scroll">
-    <table class="plans">
-      <caption class="visually-hidden">Hosted plans at web.openbsp.dev</caption>
-      <thead>
-        <tr>
-          <td></td>
-          <th scope="col">Free<span class="price">$0</span></th>
-          <th scope="col">Pro<span class="price">$9 <span class="per">/ month</span></span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Messages included</th><td>5,000 / month</td><td>100,000 / month</td></tr>
-        <tr><th scope="row">Extra messages</th><td>None</td><td>$1 per 10,000</td></tr>
-        <tr><th scope="row">Messages, up to</th><td>5,000 / month</td><td>1,000,000 / month</td></tr>
-        <tr><th scope="row">Storage included</th><td>1 GB</td><td>10 GB</td></tr>
-        <tr><th scope="row">Extra storage</th><td>None</td><td>$0.10 / GB a month</td></tr>
-        <tr><th scope="row">Storage, up to</th><td>1 GB</td><td>100 GB</td></tr>
-        <tr><th scope="row">Connected accounts</th><td>3</td><td>Unlimited</td></tr>
-        <tr><th scope="row">Conversations</th><td>Unlimited</td><td>Unlimited</td></tr>
-        <tr><th scope="row">AI credits</th><td>$1, once</td><td>None</td></tr>
-      </tbody>
-    </table>
-  </div>
+    <div class="plans">
+      <table>
+        <caption class="sr">Hosted plans at web.openbsp.dev</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">Free<span class="price">$0</span></th>
+            <th scope="col">Pro<span class="price">$9 <span class="per">/ month</span></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Messages included</th><td>5,000 / month</td><td>100,000 / month</td></tr>
+          <tr><th scope="row">Extra messages</th><td>None</td><td>$1 per 10,000</td></tr>
+          <tr><th scope="row">Messages, up to</th><td>5,000 / month</td><td>1,000,000 / month</td></tr>
+          <tr><th scope="row">Storage included</th><td>1 GB</td><td>10 GB</td></tr>
+          <tr><th scope="row">Extra storage</th><td>None</td><td>$0.10 / GB a month</td></tr>
+          <tr><th scope="row">Storage, up to</th><td>1 GB</td><td>100 GB</td></tr>
+          <tr><th scope="row">Connected accounts</th><td>3</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Conversations</th><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><th scope="row">AI credits</th><td>$1, once</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-  <p><small>Prices in US dollars. Plans are billed monthly in advance; extra messages and storage are billed for the month they were used. Extra messages are charged one by one, at $0.0001 each. Extra storage is the month's average: the storage kept each day, above what the plan includes. Applicable taxes are calculated at checkout.</small></p>
-  <p><a class="cta" href="https://web.openbsp.dev">Start free</a></p>
+    <p><small>Prices in US dollars. Plans are billed monthly in advance; extra messages and storage are billed for the month they were used. Extra messages are charged one by one, at $0.0001 each. Extra storage is the month's average: the storage kept each day, above what the plan includes. Applicable taxes are calculated at checkout.</small></p>
+    <p><a class="btn sun" href="https://web.openbsp.dev">Start free</a></p>
+    </section>
+    <section>
+    <h2>Questions</h2>
+    <dl class="asked">
+      <dt>What counts as a message?</dt>
+      <dd>Every message sent or received, on every channel, including what you send from the phone. Chat history imported when you connect an account doesn't count.</dd>
 
-  <h2>Questions</h2>
-  <dl>
-    <dt>What counts as a message?</dt>
-    <dd>Every message sent or received, on every channel, including what you send from the phone. Chat history imported when you connect an account doesn't count.</dd>
+      <dt>What happens at a plan's limit?</dt>
+      <dd>Sending pauses until the next month or a plan change; receiving never stops. At the storage limit, new files are no longer stored.</dd>
 
-    <dt>What happens at a plan's limit?</dt>
-    <dd>Sending pauses until the next month or a plan change; receiving never stops. At the storage limit, new files are no longer stored.</dd>
+      <dt>What are AI credits for?</dt>
+      <dd>AI agents that use the built-in models spend them. Agents with your own provider key don't.</dd>
 
-    <dt>What are AI credits for?</dt>
-    <dd>AI agents that use the built-in models spend them. Agents with your own provider key don't.</dd>
+      <dt>Are Meta's WhatsApp fees included?</dt>
+      <dd>No. Meta charges for business-initiated conversations (templates) at its own rates, and those fees are billed separately. Replying to customers within the 24-hour window is free on Meta's side.</dd>
 
-    <dt>Are Meta's WhatsApp fees included?</dt>
-    <dd>No. Meta charges for business-initiated conversations (templates) at its own rates, and those fees are billed separately. Replying to customers within the 24-hour window is free on Meta's side.</dd>
+      <dt>Can I change plans or cancel anytime?</dt>
+      <dd>Yes. An upgrade applies as soon as you pay for it, and starts a new month that day: you pay the plan's full price, and your month's messages count from zero. Moving back to Free applies when the month you paid for ends, and you keep your plan until then. See our <a href="/refund-policy">Refund Policy</a> for the 14-day money-back guarantee.</dd>
 
-    <dt>Can I change plans or cancel anytime?</dt>
-    <dd>Yes. An upgrade applies as soon as you pay for it, and starts a new month that day: you pay the plan's full price, and your month's messages count from zero. Moving back to Free applies when the month you paid for ends, and you keep your plan until then. See our <a href="/refund-policy">Refund Policy</a> for the 14-day money-back guarantee.</dd>
+      <dt>Who processes the payment?</dt>
+      <dd>Our order process is conducted by our online reseller <a href="https://dodopayments.com">Dodo Payments</a>, which is the Merchant of Record for all our orders and handles receipts, taxes and refunds.</dd>
 
-    <dt>Who processes the payment?</dt>
-    <dd>Our order process is conducted by our online reseller <a href="https://dodopayments.com">Dodo Payments</a>, which is the Merchant of Record for all our orders and handles receipts, taxes and refunds.</dd>
-
-    <dt>Can I run it myself?</dt>
-    <dd>Yes, with no plan and no limits. The code is free (Unlicense) and runs on your own Supabase project: <a href="https://github.com/matiasbattocchia/open-bsp-api">view it on GitHub</a>.</dd>
-  </dl>
-
-  <footer>
-    <a href="/">OpenBSP</a>
-    &nbsp;·&nbsp;
-    <a href="/terms">Terms of Service</a>
-    &nbsp;·&nbsp;
-    <a href="/privacy-policy">Privacy Policy</a>
-    &nbsp;·&nbsp;
-    <a href="/refund-policy">Refund Policy</a>
-    &nbsp;·&nbsp;
-    <a href="mailto:support@openbsp.dev">Contact: support@openbsp.dev</a>
-  </footer>
-</main>
+      <dt>Can I run it myself?</dt>
+      <dd>Yes, with no plan and no limits. The code is free (Unlicense) and runs on your own Supabase project: <a href="https://github.com/matiasbattocchia/open-bsp-api">view it on GitHub</a>.</dd>
+    </dl>
+    </section>
+  </main>
+  {{>foot}}
+  <script type="module" src="/src/paper.ts"></script>
 </body>
 </html>

@@ -1,218 +1,180 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="on-hero">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OpenBSP — Open-source alternative to Twilio for WhatsApp Business</title>
-<meta name="description" content="Self-hostable WhatsApp Business Platform. Connects directly to Meta's Cloud API. Multi-tenant, AI-agent ready. Built on Supabase and Deno.">
-<meta name="keywords" content="whatsapp business api, twilio alternative, open source whatsapp, self-hosted whatsapp, whatsapp cloud api, meta business platform, whatsapp ai agents">
-<style>
-  :root {
-    --primary: #C26A3D;
-    --fg: #1a1a1a;
-    --muted: #666;
-    --bg: #fafafa;
-    --border: #e5e5e5;
-    --code-bg: #f0f0f0;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --fg: #f0f0f0; --muted: #999; --bg: #0f0f0f; --border: #2a2a2a; --code-bg: #1a1a1a; }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: var(--fg);
-    background: var(--bg);
-    line-height: 1.6;
-  }
-  main {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 60px 24px 40px;
-  }
-  h1 { font-size: 48px; margin: 0 0 8px; letter-spacing: -0.02em; color: var(--primary); }
-  h2 { font-size: 22px; margin: 48px 0 16px; letter-spacing: -0.01em; }
-  .tagline { font-size: 19px; color: var(--muted); margin: 0 0 32px; }
-  p { font-size: 16px; }
-
-  .ctas {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    flex-wrap: wrap;
-    margin: 24px 0 32px;
-  }
-  .cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 18px;
-    background: var(--primary);
-    color: white;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 500;
-  }
-  .cta.secondary {
-    background: transparent;
-    color: var(--fg);
-    border: 1px solid var(--border);
-  }
-  .cta.secondary:hover { border-color: var(--primary); }
-  .cta svg { width: 18px; height: 18px; }
-  .cta .stars {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding-left: 10px;
-    margin-left: 2px;
-    border-left: 1px solid var(--border);
-    color: var(--muted);
-    font-weight: 400;
-    font-size: 14px;
-  }
-
-  .mobile-row {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin: 16px 0 24px;
-  }
-  .mobile-row img { width: 100%; border-radius: 8px; border: 1px solid var(--border); }
-  @media (max-width: 540px) { .mobile-row { grid-template-columns: repeat(2, 1fr); } }
-
-  .feature-cards {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin: 16px 0;
-  }
-  @media (max-width: 540px) { .feature-cards { grid-template-columns: 1fr; } }
-  .feature {
-    padding: 16px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-  }
-  .feature h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
-  .feature p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
-
-  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; }
-  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
-  th { font-weight: 600; }
-  .num { text-align: right; font-variant-numeric: tabular-nums; }
-  tr:last-child td { font-weight: 600; }
-
-  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
-  @media (max-width: 540px) { .links { grid-template-columns: 1fr; } }
-  .card {
-    display: block;
-    padding: 16px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    text-decoration: none;
-    color: var(--fg);
-    transition: border-color 0.15s, transform 0.15s;
-  }
-  .card:hover { border-color: var(--primary); transform: translateY(-2px); }
-  .card .title { font-weight: 600; font-size: 15px; margin-bottom: 4px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
-  .card .desc { font-size: 13px; color: var(--muted); }
-
-  footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
-  footer a { color: var(--muted); }
-  small { color: var(--muted); font-size: 13px; }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenBSP: open-source API and MCP server for WhatsApp, Instagram and TikTok</title>
+  <meta name="description" content="One API, MCP server, CLI and web app for WhatsApp, Instagram and TikTok. Every message is a row in Postgres. Self-hosted on Supabase, or hosted at web.openbsp.dev." />
+  <meta name="theme-color" content="#1c1450" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://openbsp.dev/" />
+  <meta property="og:title" content="OpenBSP: open-source API and MCP server for WhatsApp, Instagram and TikTok" />
+  <meta property="og:description" content="Every message is a row in Postgres. Self-hosted on Supabase, or hosted at web.openbsp.dev." />
+  <meta property="og:image" content="https://openbsp.dev/share.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  {{>icon}}
+  <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
-<main>
-  <h1>OpenBSP</h1>
-  <p class="tagline">Open-source WhatsApp Business Platform — connect directly to Meta's Cloud API.</p>
+  <a class="skip" href="#end">Skip to the end of the journey</a>
+  <div id="track" aria-hidden="true"></div>
+  <canvas id="film" aria-hidden="true"></canvas>
 
-  <div class="ctas">
-    <a class="cta" href="https://web.openbsp.dev">Try the hosted version</a>
-    <a class="cta secondary" href="https://github.com/matiasbattocchia/open-bsp-api">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-      View on GitHub
-      <span class="stars">
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="width:14px;height:14px;"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
-        <img src="https://img.shields.io/github/stars/matiasbattocchia/open-bsp-api?style=flat&label=&color=transparent&logoColor=999" alt="" style="height:14px; vertical-align:middle;">
-      </span>
-    </a>
-  </div>
+  <header class="bar">
+    <a class="word" href="#hero">OpenBSP</a>
+    <nav class="bar-links" aria-label="Main">
+      <a class="btn plank only-wide" href="https://github.com/matiasbattocchia/open-bsp-api"><i class="px star"></i>Star <b data-count="stars">{{stars}}</b></a>
+      <a class="btn sun" href="https://web.openbsp.dev">Start free</a>
+    </nav>
+  </header>
 
-  <div class="mobile-row">
-    <img src="https://raw.githubusercontent.com/matiasbattocchia/open-bsp-ui/main/screenshots/conversations.png" alt="Conversations" loading="lazy">
-    <img src="https://raw.githubusercontent.com/matiasbattocchia/open-bsp-ui/main/screenshots/chat.png" alt="Chat view" loading="lazy">
-    <img src="https://raw.githubusercontent.com/matiasbattocchia/open-bsp-ui/main/screenshots/agent-tools.png" alt="Agent tools" loading="lazy">
-    <img src="https://raw.githubusercontent.com/matiasbattocchia/open-bsp-ui/main/screenshots/template-editor.png" alt="Template editor" loading="lazy">
-  </div>
+  <nav class="rope" aria-label="Places">
+    <a href="#hero"><span>Beach</span></a><a href="#wa"><span>Channels</span></a><a href="#numbers"><span>Cliff</span></a><a href="#table"><span>Exchange</span></a><a href="#rent"><span>Shell street</span></a><a href="#station"><span>Cable station</span></a><a href="#forks"><span>Forks</span></a><a href="#harbour"><span>Harbour</span></a><a href="#stars"><span>Stars</span></a><a href="#island"><span>Self-hosting</span></a><a href="#plans"><span>Plans</span></a>
+  </nav>
 
-  <h2>What it is</h2>
+  <main id="stage">
+    <section class="panel sky" data-panel="title" data-stop="hero">
+      <h1>Open-source API and MCP server for WhatsApp, Instagram and TikTok</h1>
+    </section>
+    <section class="panel" data-panel="sign" data-stop="hero">
+      <p class="lead">Every message is a row in Postgres. <span class="whole">Self-hosted</span> on Supabase, or hosted at web.openbsp.dev.</p>
+      <p class="row">
+        <a class="btn sun" href="https://web.openbsp.dev">Start free</a>
+        <a class="btn plank" href="https://github.com/matiasbattocchia/open-bsp-api"><i class="px star"></i>Star <b data-count="stars">{{stars}}</b></a>
+        <a class="btn plank" href="https://github.com/matiasbattocchia/open-bsp-api/fork"><i class="px fork"></i>Fork <b data-count="forks">{{forks}}</b></a>
+      </p>
+    </section>
 
-  <p>OpenBSP connects your stack directly to <strong>Meta's WhatsApp Cloud API</strong>. No third-party BSP between you and Meta. Self-host on Supabase or run the hosted version — same code.</p>
+    <section class="panel sky" data-panel="channels" data-stop="wa" data-stop-tall="channels">
+      <h2>Three channels, one line</h2>
+      <p>Bottles, parrots and paper planes ride the same rope and arrive in the same shape.</p>
+    </section>
+    <section class="panel post" data-panel="wa" data-stop="wa">
+      <h3>WhatsApp</h3>
+      <ul class="lamps">
+        <li class="off"><b>Posting</b><span>no</span></li><li class="off"><b>Comments</b><span>no</span></li><li><b>Messaging</b><span>send and receive</span></li><li class="off"><b>Analytics</b><span>no</span></li><li><b>Scheduler</b><span>queue messages</span></li><li class="off"><b>Comments to DM</b><span>no</span></li><li><b>Ads</b><span>marketing messages</span></li>
+      </ul>
+    </section>
+    <section class="panel post" data-panel="ig" data-stop="ig">
+      <h3>Instagram</h3>
+      <ul class="lamps">
+        <li><b>Posting</b><span>posts, reels, stories</span></li><li><b>Comments</b><span>reply to each one</span></li><li><b>Messaging</b><span>send and receive DMs</span></li><li><b>Analytics</b><span>post and account</span></li><li><b>Scheduler</b><span>posts and messages</span></li><li><b>Comments to DM</b><span>yes</span></li><li class="soon"><b>Ads</b><span>coming soon</span></li>
+      </ul>
+    </section>
+    <section class="panel post" data-panel="tt" data-stop="tt">
+      <h3>TikTok</h3>
+      <ul class="lamps">
+        <li><b>Posting</b><span>yes</span></li><li><b>Comments</b><span>reply to each one</span></li><li><b>Messaging</b><span>send and receive DMs</span></li><li><b>Analytics</b><span>post and account</span></li><li><b>Scheduler</b><span>posts and messages</span></li><li class="off"><b>Comments to DM</b><span>no</span></li><li class="soon"><b>Ads</b><span>coming soon</span></li>
+      </ul>
+    </section>
+    <section class="panel" data-panel="more" data-stop="more">
+      <p class="lead">Telegram and Slack camp here too.</p>
+      <p class="small">On the hosted version, Instagram posting and metrics wait for Meta's approval, and TikTok messages for TikTok's.</p>
+    </section>
 
-  <div class="feature-cards">
-    <div class="feature">
-      <h3>Self-hostable</h3>
-      <p>Fork, set GitHub secrets, run the Release action. Live in under 15 minutes.</p>
-    </div>
-    <div class="feature">
-      <h3>Multi-tenant</h3>
-      <p>Row-level security, role-based access. Run it for yourself or offer it to clients.</p>
-    </div>
-    <div class="feature">
-      <h3>AI-agent ready</h3>
-      <p>Decoupled. Plug in any LLM framework via Chat Completions, A2A, or MCP. Built-in MCP server for agentic clients.</p>
-    </div>
-    <div class="feature">
-      <h3>Open source</h3>
-      <p>TypeScript, Deno Edge Functions, Postgres. Unlicense (public domain) — use it however you want.</p>
-    </div>
-  </div>
+    <section class="panel stone" data-panel="numbers" data-stop="numbers">
+      <h2>Carved so far</h2>
+      <dl>
+        <div><dd>1.75M</dd><dt>messages</dt></div><div><dd>79k</dd><dt>conversations</dt></div><div><dd>2,461</dd><dt>users</dt></div><div><dd>880</dd><dt>organizations</dt></div><div><dd><small>about</small> 50</dd><dt>countries</dt></div>
+      </dl>
+    </section>
 
-  <h2>Cost compared to Twilio</h2>
+    <section class="panel water" data-panel="exchange" data-stop="exchange">
+      <h2>Every message is a row in Postgres</h2>
+      <p>Bottles sink to the exchange and get a shelf in one table. Whatever reads Postgres reads the inbox.</p>
+    </section>
+    <section class="panel hall" data-panel="table" data-stop="table">
+      <table>
+        <caption>messages</caption>
+        <thead><tr><th>service</th><th>address</th><th>text</th><th>status</th></tr></thead>
+        <tbody>
+          <tr><td>whatsapp</td><td>5491155551234</td><td>Is the blue mug back?</td><td></td></tr>
+          <tr><td>instagram</td><td>@marina.pots</td><td>Do these ship to Chile?</td><td></td></tr>
+          <tr><td>tiktok</td><td>@nico.skates</td><td>The jacket in the video?</td><td></td></tr>
+          <tr><td>whatsapp</td><td>5491155551234</td><td>Yes, we have one left.</td><td data-ticks="0">pending</td></tr>
+          <tr><td>whatsapp</td><td>5491155559876</td><td>Table for four at nine.</td><td data-ticks="2">pending</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="panel" data-panel="agents" data-stop="agents">
+      <h3>One agent, eight chats</h3>
+      <p>OpenBSP's AI agents read the same table and write the answer as another row.</p>
+    </section>
+    <section class="panel" data-panel="scheduler" data-stop="scheduler">
+      <h3>The scheduler holds its breath</h3>
+      <p>A post or a message waits in the queue until its time.</p>
+    </section>
 
-  <p>10,000 messages/month, ~1,000 of them business-initiated (templates that open new conversations — the only type Meta charges for):</p>
+    <section class="panel" data-panel="rent" data-stop="rent">
+      <h2>The hermit crab doesn't rent</h2>
+      <p>Hermes carries his server. OpenBSP can live the same way: in its own Supabase project, from its own fork.</p>
+    </section>
 
-  <table>
-    <tr><th></th><th class="num">Twilio</th><th class="num">OpenBSP</th></tr>
-    <tr><td>Platform fee</td><td class="num">$0</td><td class="num">$0</td></tr>
-    <tr><td>Per-message markup</td><td class="num">~$50</td><td class="num">$0</td></tr>
-    <tr><td>Meta conversation fees</td><td class="num">~$30</td><td class="num">~$30</td></tr>
-    <tr><td>Hosting</td><td class="num">$0</td><td class="num">$0</td></tr>
-    <tr><td>Total</td><td class="num">~$80/mo</td><td class="num">~$30/mo</td></tr>
-  </table>
+    <section class="panel water" data-panel="station" data-stop="station">
+      <h2>Seven ways in</h2>
+      <p>Each socket leads to the same database.</p>
+    </section>
+    <section class="panel screen" data-panel="console" data-stop="station" data-stop-tall="console">
+      <div class="tabs" role="tablist" aria-label="Ways in">
+        <button role="tab" id="t0" aria-controls="way" aria-selected="true">API</button><button role="tab" id="t1" aria-controls="way" aria-selected="false" tabindex="-1">MCP</button><button role="tab" id="t2" aria-controls="way" aria-selected="false" tabindex="-1">CLI</button><button role="tab" id="t3" aria-controls="way" aria-selected="false" tabindex="-1">Web app</button><button role="tab" id="t4" aria-controls="way" aria-selected="false" tabindex="-1">Plugin</button><button role="tab" id="t5" aria-controls="way" aria-selected="false" tabindex="-1">Webhooks</button><button role="tab" id="t6" aria-controls="way" aria-selected="false" tabindex="-1">n8n</button>
+      </div>
+      <div id="way" role="tabpanel" aria-labelledby="t0" tabindex="0"></div>
+    </section>
 
-  <p><small>Self-hosted numbers shown. The hosted version at web.openbsp.dev has a free plan, and a paid one at $9 a month — see <a href="/pricing">pricing</a>. Supabase's free tier covers SMB volumes. Pro ($25/mo) kicks in at higher traffic. You can also self-host Supabase itself, but that's another story.</small></p>
+    <section class="panel" data-panel="bridge" data-stop="bridge">
+      <h3>The unofficial bridge</h3>
+      <p>WhatsApp Web crosses here, hosted: no session server to run.</p>
+    </section>
 
-  <h2>Repos</h2>
+    <section class="panel water" data-panel="forks" data-stop="forks">
+      <h2><span class="count" data-count="forks">{{forks}}</span> forks</h2>
+      <p>Every tip of this coral is one fork of <span class="whole">open-bsp-api</span>. A fork runs on its own project, and each push deploys.</p>
+      <p>Released under the Unlicense: anyone may take a cutting.</p>
+      <p class="row"><a class="btn sun" href="https://github.com/matiasbattocchia/open-bsp-api/fork"><i class="px fork"></i>Fork the repo</a></p>
+    </section>
 
-  <div class="links">
-    <a class="card" href="https://github.com/matiasbattocchia/open-bsp-api">
-      <div class="title">open-bsp-api</div>
-      <div class="desc">Deno + Supabase backend. Edge Functions, AI agents, MCP server.</div>
-    </a>
-    <a class="card" href="https://github.com/matiasbattocchia/open-bsp-ui">
-      <div class="title">open-bsp-ui</div>
-      <div class="desc">React + TypeScript web interface. WhatsApp Web-like UX.</div>
-    </a>
-  </div>
+    <section class="panel water" data-panel="harbour" data-stop="harbour">
+      <h2>A harbour that comes to the customer</h2>
+      <p>A customer connects a WhatsApp number from a link, on a page that names the business that sent it. The boat keeps its own flag: the WhatsApp Business app goes on working beside OpenBSP.</p>
+      <p><code>web.openbsp.dev/onboard/whatsapp/…</code></p>
+    </section>
 
-  <footer>
-    <a href="/pricing">Pricing</a>
-    &nbsp;·&nbsp;
-    <a href="/terms">Terms of Service</a>
-    &nbsp;·&nbsp;
-    <a href="/privacy-policy">Privacy Policy</a>
-    &nbsp;·&nbsp;
-    <a href="/refund-policy">Refund Policy</a>
-    &nbsp;·&nbsp;
-    <a href="mailto:support@openbsp.dev">Contact: support@openbsp.dev</a>
-    &nbsp;·&nbsp;
-    <a href="https://chat.whatsapp.com/Ch6AwZizSDt5quzHodcYh5">Community</a>
-    &nbsp;·&nbsp;
-    <a href="https://g.mcp.openbsp.dev/">Google Sheets and Calendar MCP server</a>
-  </footer>
-</main>
+    <section class="panel night" data-panel="stars" data-stop="stars">
+      <h2><span class="count" data-count="stars">{{stars}}</span> stars</h2>
+      <p>Every light in this sky is a star on GitHub. There is room for one more.</p>
+      <p class="row"><button class="btn plank" id="light" type="button">Light one here</button><a class="btn sun" href="https://github.com/matiasbattocchia/open-bsp-api"><i class="px star"></i>Star on GitHub</a></p>
+    </section>
+
+    <section class="panel sky" data-panel="island" data-stop="island">
+      <h2>An island in three steps</h2>
+      <p>Self-hosted in under 15 minutes. After that, each push deploys.</p>
+    </section>
+    <section class="panel step" data-panel="step1" data-stop="steps" data-stop-tall="step1"><h3><b>1</b> Fork the repo</h3><p>The API lives in <a href="https://github.com/matiasbattocchia/open-bsp-api">open-bsp-api</a>.</p></section>
+    <section class="panel step" data-panel="step2" data-stop="steps" data-stop-tall="step2"><h3><b>2</b> Create a Supabase project</h3><p>It holds the tables and the functions.</p></section>
+    <section class="panel step" data-panel="step3" data-stop="steps" data-stop-tall="step3"><h3><b>3</b> Connect one to the other</h3><p>The first push fills the project.</p></section>
+
+    <section class="panel plan" data-panel="free" data-stop="plans">
+      <h2 class="sr">Plans</h2>
+      <h3>Free <b>$0</b></h3>
+      <ul><li>5k messages a month</li><li>1 GB of storage</li><li>3 connected accounts</li><li>Unlimited conversations and agents</li><li>$1 of AI credits, once</li></ul>
+      <p class="row"><a class="btn sun" href="https://web.openbsp.dev">Start free</a></p>
+    </section>
+    <section class="panel plan" data-panel="pro" data-stop="plans" data-stop-tall="pro">
+      <h3>Pro <b>$9 a month</b></h3>
+      <ul><li>100k messages, then $1 per 10k</li><li>10 GB, then $0.10 per GB</li><li>Unlimited accounts</li><li>Unlimited conversations and agents</li></ul>
+      <p class="row"><a class="btn plank" href="https://web.openbsp.dev">Open the web app</a></p>
+    </section>
+
+    <footer class="panel foot" data-panel="foot" data-stop="end">
+      <div class="last"><p class="word big">OpenBSP</p><p class="row"><a class="btn sun" href="https://web.openbsp.dev">Start free</a><a class="btn plank" href="https://github.com/matiasbattocchia/open-bsp-api"><i class="px star"></i>Star</a><a class="btn plank" href="https://github.com/matiasbattocchia/open-bsp-api/fork"><i class="px fork"></i>Fork</a></p></div>
+      {{>links}}
+      <p class="small">The hosted version is run by Matías Battocchia, a registered Meta Tech Partner.<span id="found"> 27 things along the way answer to a poke.</span></p>
+    </footer>
+
+    <img class="logo" data-logo="0" src="/src/logos/whatsapp.svg" alt="" /><img class="logo" data-logo="1" src="/src/logos/instagram.svg" alt="" /><img class="logo" data-logo="2" src="/src/logos/tiktok.svg" alt="" />
+    <div id="says" aria-hidden="true"></div>
+  </main>
+  <noscript><style>.panel{position:static!important;visibility:visible!important;padding:24px}#stage{position:static!important}</style></noscript>
+  <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

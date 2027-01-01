@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "open-bsp-web",
+  "compatibility_date": "2026-12-17",
+  "observability": { "enabled": true },
+  // `wrangler deploy` builds the site first, so Cloudflare's own build settings stay empty.
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist" }
+}

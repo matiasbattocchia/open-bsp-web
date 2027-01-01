@@ -1,88 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Refund Policy — OpenBSP</title>
-<meta name="description" content="Refund and cancellation policy for OpenBSP paid plans.">
-<style>
-  :root {
-    --primary: #C26A3D;
-    --fg: #1a1a1a;
-    --muted: #666;
-    --bg: #fafafa;
-    --border: #e5e5e5;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --fg: #f0f0f0; --muted: #999; --bg: #0f0f0f; --border: #2a2a2a; }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: var(--fg);
-    background: var(--bg);
-    line-height: 1.7;
-  }
-  main {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 60px 24px 40px;
-  }
-  h1 { font-size: 36px; margin: 0 0 8px; letter-spacing: -0.02em; color: var(--primary); }
-  h2 { font-size: 20px; margin: 40px 0 8px; }
-  .updated { color: var(--muted); margin: 0 0 32px; font-size: 14px; }
-  p, ul { font-size: 16px; }
-  ul { padding-left: 24px; }
-  li { margin-bottom: 6px; }
-  a { color: var(--primary); }
-  .back { display: inline-block; margin-bottom: 24px; color: var(--muted); text-decoration: none; font-size: 14px; }
-  .back:hover { color: var(--primary); }
-  footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
-  footer a { color: var(--muted); }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Refund Policy — OpenBSP</title>
+  <meta name="description" content="Refund and cancellation policy for OpenBSP paid plans.">
+  <meta name="theme-color" content="#140a28" />
+  {{>icon}}
+  <link rel="stylesheet" href="/src/paper.css" />
 </head>
 <body>
-<main>
-  <a class="back" href="/">← Back to OpenBSP</a>
-  <h1>Refund Policy</h1>
-  <p class="updated">Last updated: December 30, 2026</p>
+  {{>bar}}
+  <canvas class="place" data-scene="tide" aria-hidden="true"></canvas>
+  <main>
+    <h1>Refund Policy</h1>
+    <section>
+    <p class="updated">Last updated: December 30, 2026</p>
 
-  <p>This policy applies to paid plans of the hosted version of OpenBSP at <a href="https://web.openbsp.dev">web.openbsp.dev</a>. Payments are processed by <a href="https://dodopayments.com">Dodo Payments</a>, our Merchant of Record.</p>
+    <p>This policy applies to paid plans of the hosted version of OpenBSP at <a href="https://web.openbsp.dev">web.openbsp.dev</a>. Payments are processed by <a href="https://dodopayments.com">Dodo Payments</a>, our Merchant of Record.</p>
+    </section>
+    <section>
+    <h2>14-day money-back guarantee</h2>
+    <p>If OpenBSP is not right for you, you can request a full refund within 14 days of your first payment for a plan. No questions asked.</p>
+    </section>
+    <section>
+    <h2>Renewals</h2>
+    <p>Monthly renewals are generally non-refundable. If you were charged for a renewal you did not intend — for example, you forgot to cancel — contact us within 7 days of the charge and we will refund it as long as the Service was not used during the new period.</p>
+    </section>
+    <section>
+    <h2>Cancellation</h2>
+    <p>You can cancel your subscription at any time from your account, by moving to the Free plan. Cancellation stops future charges; you keep access until the end of the period you already paid for.</p>
+    </section>
+    <section>
+    <h2>Service problems</h2>
+    <p>If a significant outage on our side prevents you from using the Service, contact us and we will offer a proportional refund or credit for the affected period.</p>
+    </section>
+    <section>
+    <h2>What is not covered</h2>
+    <ul>
+      <li>WhatsApp conversation fees charged by Meta, which are set and billed according to Meta's rates.</li>
+      <li>Fees from third-party providers you connect, such as AI model providers.</li>
+      <li>Accounts suspended for violating our <a href="/terms">Terms of Service</a>.</li>
+    </ul>
+    </section>
+    <section>
+    <h2>How to request a refund</h2>
+    <p>Write to <a href="mailto:support@openbsp.dev">support@openbsp.dev</a> with the email address used for the purchase. Approved refunds are returned to the original payment method by Dodo Payments, usually within 5–10 business days depending on your bank.</p>
 
-  <h2>14-day money-back guarantee</h2>
-  <p>If OpenBSP is not right for you, you can request a full refund within 14 days of your first payment for a plan. No questions asked.</p>
-
-  <h2>Renewals</h2>
-  <p>Monthly renewals are generally non-refundable. If you were charged for a renewal you did not intend — for example, you forgot to cancel — contact us within 7 days of the charge and we will refund it as long as the Service was not used during the new period.</p>
-
-  <h2>Cancellation</h2>
-  <p>You can cancel your subscription at any time from your account, by moving to the Free plan. Cancellation stops future charges; you keep access until the end of the period you already paid for.</p>
-
-  <h2>Service problems</h2>
-  <p>If a significant outage on our side prevents you from using the Service, contact us and we will offer a proportional refund or credit for the affected period.</p>
-
-  <h2>What is not covered</h2>
-  <ul>
-    <li>WhatsApp conversation fees charged by Meta, which are set and billed according to Meta's rates.</li>
-    <li>Fees from third-party providers you connect, such as AI model providers.</li>
-    <li>Accounts suspended for violating our <a href="/terms">Terms of Service</a>.</li>
-  </ul>
-
-  <h2>How to request a refund</h2>
-  <p>Write to <a href="mailto:support@openbsp.dev">support@openbsp.dev</a> with the email address used for the purchase. Approved refunds are returned to the original payment method by Dodo Payments, usually within 5–10 business days depending on your bank.</p>
-
-  <p>This policy does not limit any rights you may have under the consumer protection laws of your country of residence.</p>
-
-  <footer>
-    <a href="/">OpenBSP</a>
-    &nbsp;·&nbsp;
-    <a href="/pricing">Pricing</a>
-    &nbsp;·&nbsp;
-    <a href="/terms">Terms of Service</a>
-    &nbsp;·&nbsp;
-    <a href="/privacy-policy">Privacy Policy</a>
-  </footer>
-</main>
+    <p>This policy does not limit any rights you may have under the consumer protection laws of your country of residence.</p>
+    </section>
+  </main>
+  {{>foot}}
+  <script type="module" src="/src/paper.ts"></script>
 </body>
 </html>

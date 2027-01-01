@@ -1,2 +1,5 @@
 crm/
 demo.mkv
+node_modules/
+dist/
+.wrangler/
