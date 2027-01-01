@@ -12,7 +12,7 @@ h1 { font-size: calc(var(--p) * 22); line-height: 1; font-weight: 850; letter-sp
 h2 { font-size: calc(var(--p) * 11.6); line-height: 1.06; }
 h3 { font-size: calc(var(--p) * 7.6); line-height: 1.12; }
 p { text-wrap: pretty; }
-[data-panel="bridge"] p, [data-panel="forks"] p, [data-panel="exchange"] p { text-wrap: balance; }
+[data-panel="bridge"] p, [data-panel="forks"] p, [data-panel="exchange"] p, [data-panel="rent"] p { text-wrap: balance; }
 ul, dl { list-style: none; padding: 0; }
 code, pre { font-family: var(--mono); font-size: calc(var(--p) * 4.7); line-height: 1.5; }
 .skip { position: fixed; z-index: 20; left: 12px; top: -80px; padding: 8px 14px; background: var(--ink); }
@@ -181,7 +181,7 @@ html:not(.ready) [data-panel="sign"] {
 .say.no { color: #06240f; }
 
 @media (min-width: 1140px) and (max-height: 800px) {
-  [data-panel="channels"] p, [data-panel="island"] p { display: none; }
+  [data-panel="island"] p { display: none; }
   h1 { font-size: calc(var(--p) * 19); }
 }
 @media (max-width: 1139px) {
@@ -216,7 +216,7 @@ html:not(.ready) [data-panel="sign"] {
   .hall tr > *:nth-child(3) { padding-left: calc(var(--p) * 17); }
   .hall th:nth-child(4) { width: 30%; }
   .hall td:nth-child(3) { white-space: normal; line-height: 1.1; }
-  .foot { grid-template-columns: 1fr 1fr; column-gap: calc(var(--p) * 5); }
+  .foot { grid-template-columns: minmax(0, max-content) 1fr; column-gap: calc(var(--p) * 5); }
   .last { grid-column: 1 / -1; }
   .foot .big { font-size: calc(var(--p) * 17); }
 }

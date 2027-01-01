@@ -184,6 +184,80 @@ export const skipper = [0, 1].map((k) => grid([
 ], { w: white[3], s: white[1], k: ink[0], y: lamp[1], g: ink[1], c: led[1] }));
 
 // ---- island ----
+/** The hornero, who builds its own house of mud: looking out (2) and in song (2). Faces left. */
+const H = { b: R.terra[2], d: R.terra[1], o: R.terra[3], r: tang[2], c: sand[6], w: white[3], k: ink[0] };
+export const hornero = [
+  grid([
+    "...bbbb.......rr",
+    "..bwkbbb.....rr.",
+    "kkbbbbbbb...rro.",
+    "..ccbbbbbbbbro..",
+    "..cccboooodbo...",
+    "..cccccoooddb...",
+    "...cccccddd.....",
+    "....cccccc......",
+    ".....k..k.......",
+    "....kk.kk......."
+  ], H),
+  grid([
+    "................",
+    "...bbbb.........",
+    "..bwkbbb......r.",
+    "kkbbbbbbbb..rrr.",
+    "..ccbbbbbbbrro..",
+    "..cccboooodbo...",
+    "..cccccoooddb...",
+    "...ccccccdd.....",
+    ".....k..k.......",
+    "....kk.kk......."
+  ], H),
+  grid([
+    "k..bbbb.........",
+    ".kbwkbbb........",
+    "kkbbbbbb........",
+    "..ccbbbb.dd.....",
+    "..cccbbbddoob...",
+    "..ccccbbbbobbrr.",
+    "...ccccccbb..rrr",
+    "....cccccc.....r",
+    ".....k..k.......",
+    "....kk.kk......."
+  ], H),
+  grid([
+    "k..bbbb.........",
+    ".kbwkbbb........",
+    "kkbbbbbb........",
+    "..ccbbbbbb......",
+    "..cccbbbbbbb....",
+    "..ccccboooobbrr.",
+    "...cccccooddo.rr",
+    "....ccccc.dd....",
+    ".....k..k.......",
+    "....kk.kk......."
+  ], H),
+];
+export const note = grid(["..ww.", "..w.w", "..w..", ".ww..", "www..", ".w..."], { w: white[3] });
+export const butterfly = (c: number) => [
+  grid(["cc.cc", "cckcc", ".ckc.", "cc.cc"], { c, k: ink[0] }),
+  grid([".c.c.", ".ckc.", "..k..", ".c.c."], { c, k: ink[0] })
+];
+const oven = make(24, 18, (b) => {
+  b.ball(11.5, 11, 10.5, 9.5, R.terra, { dither: 1.1, lo: 1, hi: 5 });
+  for (let i = 0; i < 14; i++) b.hl(3 + hash(i, 1, 4) * 15, 4 + hash(i, 2, 4) * 11, 2, R.terra[i & 1 ? 2 : 5]);
+  b.ell(8, 11.5, 4, 5, ink[0]);
+  b.vl(11, 8, 8, R.terra[1]); b.vl(12, 8, 8, R.terra[4]);
+  for (let x = 0; x < 24; x++) { b.del(x, 16); b.del(x, 17); }
+  b.outline(true);
+});
+const bougainvillea = make(48, 60, (b) => {
+  for (const [x, y, rx, ry] of [[15, 15, 13, 7], [26, 11, 11, 7], [33, 18, 9, 8], [38, 28, 6, 8], [40, 39, 4, 7], [39, 49, 2.6, 6]])
+    b.ell(x, y, rx, ry, (i, j) => {
+      const u = (j - y) / ry, lit = 3.2 - u * 1.3 - ((i - x) / rx) * 0.7 + (bay(i, j) - 0.5) * 1.1, bloom = noise(i / 2.6, j / 2.2, 21) + hash(i, j, 21) * 0.16;
+      return bloom > 0.5 ? coral[clamp(Math.floor(lit + 0.6), 2, 5)] : leaf[clamp(Math.floor(lit), 1, 4)];
+    });
+  b.outline(true);
+});
+
 /** His own place: the server shell grown into a house. */
 export const house = make(118, 122, (b) => {
   b.rect(10, 30, 96, 88, server[0]);
@@ -214,16 +288,22 @@ export const house = make(118, 122, (b) => {
     b.vl(71 + i * 3, 100 + (i & 1), 4, leaf[3]);
     b.put(71 + i * 3, 99 + (i & 1), [coral[4], lamp[2], violet[4]][i % 3]);
   }
-  // stalks for chimneys, a dish
-  for (const x of [34, 74]) {
-    b.rect(x, 8, 8, 24, coral[0]);
-    b.rect(x + 1, 8, 6, 24, R.terra[3]);
-    b.vl(x + 1, 8, 24, R.terra[4]);
-    b.vl(x + 6, 8, 24, R.terra[2]);
-    b.rect(x - 2, 5, 12, 5, R.terra[1]);
-    b.rect(x - 1, 5, 10, 3, R.terra[4]);
-  }
   b.outline(true); b.rect(8, 116, 102, 4, wood[2]); b.hl(8, 116, 102, wood[4]);
+  // a garden on the roof: the hornero's mud oven in the grass, and a bougainvillea over the edge
+  b.blit(oven, 24, 13);
+  for (let x = 9; x < 108; x++) {
+    const h = 2 + noise(x / 3, 1, 8) * 4 + (hash(x, 2, 8) > 0.72 ? 3 : 0), d = 5 + noise(x / 4, 3, 8) * 3;
+    for (let y = Math.round(29 - h); y < 31 + d; y++)
+      b.put(x, y, leaf[clamp(Math.floor(y < 29 ? 2.4 + ((29 - y) / h) * 2.4 : 3 - ((y - 29) / d) * 1.8 + (bay(x, y) - 0.5) * 1.2), 1, 5)]);
+  }
+  for (const [x, l] of [[10, 25], [13, 14], [20, 7], [31, 5], [58, 6]])
+    for (let k = 0; k < l; k++) {
+      const X = x + Math.round(Math.sin(k / 3 + x) * 0.8);
+      b.put(X, 32 + k, leaf[k > l - 4 ? 4 : 2]);
+      if (k % 3 === 1) b.put(X + (k & 1 ? 1 : -1), 32 + k, leaf[3]);
+    }
+  for (const [x, c] of [[15, lamp[2]], [52, white[3]], [59, lamp[2]], [66, white[3]]]) { b.put(x, 23, c); b.hl(x - 1, 24, 3, c); b.put(x, 25, c); b.put(x, 24, tang[3]); }
+  b.blit(bougainvillea, 68, 10);
 });
 export const tank = (level: number) => make(54, 64, (b) => { // the project: a cistern in three drums
   for (let k = 2; k >= 0; k--) {

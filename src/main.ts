@@ -15,7 +15,7 @@ const panels = all("[data-panel]"),
   ticks = all("[data-ticks]"),
   rope = all<HTMLAnchorElement>(".rope a");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-/** How many different things answer to a poke; `try` in the console: film.w.found. */
+/** How many different things react to a click; the ones found so far are in film.w.found. */
 const SECRETS = 27, STATUS = ["pending", "sent", "delivered", "read"];
 
 /** `scale` is the size of an art pixel; W and H are the screen in art pixels; `p` is the place on the journey, in screens. */
@@ -101,7 +101,7 @@ function details() {
   const n = film.w.found.size;
   if (n !== seen.found) {
     seen.found = n;
-    found.textContent = n ? `${n} of the ${SECRETS} things that answer to a poke have answered.` : `${SECRETS} things along the way answer to a poke.`;
+    found.textContent = n ? `You’ve found ${n} of the ${SECRETS} things that react to a click.` : `Psst: ${SECRETS} things in this page react when you click them.`;
   }
 }
 

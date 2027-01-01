@@ -307,12 +307,19 @@ export function island(w: World) {
     const kn = w.since("door");
     w.hot("door", hx + 38, G - 45, 22, 44);
     if (kn < 2.2) { s.rect(hx + 41, G - 35, 16, 32, lamp[2]); s.blit(C.tenant(1), hx + 40, G - 14); }
-    s.rect(hx + 26, G - 119 + 70, 0, 0, 0);
-    for (const cx of [hx + 38, hx + 78])
-      for (let i = 0; i < 6; i++) {
-        const q = (t * 0.22 + i / 6) % 1;
-        if (live) s.ell(cx + Math.sin(q * 6 + cx) * 3 + q * 12, G - 117 - q * 34, 1 + q * 3, 1 + q * 2.4, white[q > 0.6 ? 2 : 3]);
+    // on the roof: the hornero sings once the project is live, and the butterflies come
+    const c = t % 6, song = live && c > 1.2 && c < 3.9;
+    s.blit(I.hornero[song ? 2 + (Math.floor(t * 9) & 1) : Math.sin(t * 1.7) > 0.3 ? 1 : 0], hx + 28, G - 115);
+    if (live) {
+      for (let i = 0; i < 3; i++) {
+        const q = (c - 1.4 - i * 0.7) / 1.9;
+        if (q > 0 && q < 1) s.blit(I.note, hx + 21 - q * 15 + Math.sin(q * 7 + i) * 3, G - 119 - q * 26);
       }
+      for (let i = 0; i < 2; i++) {
+        const a = t * (0.7 + i * 0.25) + i * 2.4, wings = w.keep("butterfly" + i, () => I.butterfly(i ? white[3] : lamp[2]));
+        s.blit(wings[Math.sin(t * 15 + i) > 0 ? 0 : 1], hx + 82 + Math.sin(a) * 20, G - 113 + Math.sin(a * 2.3 + i) * 6);
+      }
+    }
     s.vl(hx + 112, G - 100, 100, wood[4]);
     s.vl(hx + 113, G - 100, 100, wood[1]);
     if (live)

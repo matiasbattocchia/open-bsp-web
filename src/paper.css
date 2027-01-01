@@ -9,7 +9,7 @@ body { overflow-x: hidden; }
 /* The same picture, baked, until the painter has started. */
 .place { display: block; width: 100%; height: calc(var(--p) * var(--rows)); image-rendering: pixelated; background: var(--wide) 50% 0 / calc(var(--p) * 480) 100% repeat-x; }
 .place { --rows: 140; }
-[data-scene="home"] { --wide: url("./still/home-wide.png"); --tall: url("./still/home-tall.png"); }
+[data-scene="home"] { --wide: url("./still/home-wide.png"); --tall: url("./still/home-tall.png"); --rows: 154; }
 [data-scene="reef"] { --wide: url("./still/reef-wide.png"); --tall: url("./still/reef-tall.png"); }
 [data-scene="harbour"] { --wide: url("./still/harbour-wide.png"); --tall: url("./still/harbour-tall.png"); }
 [data-scene="tide"] { --wide: url("./still/tide-wide.png"); --tall: url("./still/tide-tall.png"); --rows: 156; }

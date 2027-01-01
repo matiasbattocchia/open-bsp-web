@@ -5,7 +5,7 @@ import { FALLBACK } from "./world/layout.ts";
 /** Where on the journey, and which rows of that picture: the first one and how many. */
 type Strip = [stop: string, top: number, rows: number];
 export const SCENES: Record<string, { wide: Strip; tall: Strip }> = {
-  home: { wide: ["home", 124, 140], tall: ["home", 104, 140] }, // pricing: the server house at dawn
+  home: { wide: ["home", 108, 154], tall: ["home", 86, 154] }, // pricing: the server house at dawn, and the hornero on it
   reef: { wide: ["agents", 122, 140], tall: ["agents", 110, 140] }, // privacy: where the messages are kept
   harbour: { wide: ["harbour", 14, 140], tall: ["fly", 0, 128] }, // terms: a port, at night
   tide: { wide: ["wa", 90, 156], tall: ["wa", 104, 140] }, // refunds: the hut where the sea brings bottles back
