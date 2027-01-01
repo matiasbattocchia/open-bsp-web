@@ -1,4 +1,4 @@
-// The paper plane that takes Hermes from the harbour to his island. It is drawn from its folds in every
+// The paper plane that takes the crab from the harbour to his island. It is drawn from its folds in every
 // frame, so that it can open, bank and close without a single turned pixel.
 import { bay } from "../px/bmp.ts";
 import { R } from "../px/palette.ts";

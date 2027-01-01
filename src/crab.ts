@@ -1,4 +1,4 @@
-// Hermes, the hermit crab whose shell is a small server. The parts are the reels' pixel grids; limbs that turn
+// The hermit crab whose shell is a small server. The parts are the reels' pixel grids; limbs that turn
 // are redrawn on the grid for each step of 15 degrees, and the legs are planted by the distance walked.
 import { Bmp, grid, make, turn, clamp } from "./px/bmp.ts";
 import { R } from "./px/palette.ts";
@@ -109,7 +109,7 @@ export const SIZE = 96, FX = 48, FY = 72; // canvas, and where his feet are in i
 const X = 24, Y = 34; // rig origin: 48 x 40 units, feet on 38
 const buf = new Bmp(SIZE, SIZE); buf.live = true;
 /** Draws him into a private canvas; the caller blits it (and its reflection). */
-export function drawHermes(p: Pose, t: number): Bmp {
+export function drawCrab(p: Pose, t: number): Bmp {
   buf.d.fill(0); buf.ox = X; buf.oy = Y;
   const walk = p.legs === "walk",
     bob = walk ? (Math.floor(p.step * 4) & 1 ? -3 : -2) : p.legs === "stand" ? (Math.sin(t * 3.6) > 0.55 ? 1 : 0) : 0;

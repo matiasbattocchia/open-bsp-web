@@ -1,6 +1,6 @@
-// What Hermes does in each place. Scroll moves his feet; time and the visitor move the rest of him.
+// What the crab does in each place. Scroll moves his feet; time and the visitor move the rest of him.
 import { clamp, smooth } from "../px/bmp.ts";
-import { type Pose } from "../hermes.ts";
+import { type Pose } from "../crab.ts";
 import { bottleUp } from "../art/shore.ts";
 import { R } from "../px/palette.ts";
 import type { World } from "./world.ts";
@@ -128,7 +128,7 @@ export function act(w: World, p: Pose): Pose {
     w.doze = true;
   }
   // poked: he jumps; three times in a row and he goes in
-  const q = w.since("hermes"), times = w.times("hermes");
+  const q = w.since("crab"), times = w.times("crab");
   if (times && times % 4 === 0 && q < 3.2) {
     p.shut = smooth(q / 0.3) * (1 - smooth((q - 2.6) / 0.5));
     p.legs = "tuck";

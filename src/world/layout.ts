@@ -100,11 +100,11 @@ export function layout(W: number, H: number, wide: boolean, z: Sizes) {
   const hall = wide ? edge + 70 : edge + 14; put("table", hall + 12, FL - (wide ? 62 : short ? 52 : 66) - z.table.h);
   // each place is a full screen from the next: no board may show half a sentence of its neighbour
   const octo = hall + 12 + z.table.w + (wide ? Math.round((W - 260) / 2) + 10 : 28 + more);
-  put("agents", wide ? octo + 128 : octo + 4, FL - (wide ? 128 : Math.min(202, F - 26)));
+  put("agents", wide ? octo + 128 : octo - 10 - more + Math.round((W - z.agents.w) / 2), FL - (wide ? 128 : Math.min(202, F - 26)));
   const puff = octo + (wide ? 128 + z.agents.w + 8 + Math.round((W - 192) / 2) : 150 + more);
   put("scheduler", wide ? puff + 60 : puff + 2, FL - (wide ? 150 : Math.min(202, F - 26)));
   const street = puff + (wide ? Math.max(230, Math.round((W - 192) / 2) + 90) : 146 + more);
-  put("rent", street + (wide ? 130 : 8), FL - (wide ? 130 + z.rent.h : Math.min(140 + z.rent.h, F - 26)));
+  put("rent", street + (wide ? 130 : 8), FL - Math.min((wide ? 130 : 140) + z.rent.h, F - (wide ? 24 : 26)));
   const shelf = street + (wide ? 480 : 330 + more); // the drop-off
   const hub = shelf + (wide ? 90 : 30);
   put("station", wide ? hub + 10 : hub + 4, AB - (wide ? 214 : F - 32));

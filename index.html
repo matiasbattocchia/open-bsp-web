@@ -69,7 +69,7 @@
     </section>
     <section class="panel" data-panel="more" data-stop="more">
       <p class="lead">Telegram and Slack camp here too.</p>
-      <p class="small">On the hosted version, Instagram posting and metrics wait for Meta's approval, and TikTok messages for TikTok's.</p>
+      <p>Every service plugs in the same way: one function brings messages in, another sends them out. Behind them, the table, the agents and the API are the same, so the next service is easy to add.</p>
     </section>
 
     <section class="panel stone" data-panel="numbers" data-stop="numbers">
@@ -81,7 +81,7 @@
 
     <section class="panel water" data-panel="exchange" data-stop="exchange">
       <h2>Every message is a row in Postgres</h2>
-      <p>Bottles sink to the exchange and get a shelf in one table. Whatever reads Postgres reads the inbox.</p>
+      <p>Each bottle that arrives sinks to the exchange and takes a shelf: one row in one table. To send, insert a row, and a bottle carries it up to the customer.</p>
     </section>
     <section class="panel hall" data-panel="table" data-stop="table">
       <table>
@@ -97,8 +97,8 @@
       </table>
     </section>
     <section class="panel" data-panel="agents" data-stop="agents">
-      <h3>One agent, eight chats</h3>
-      <p>OpenBSP's AI agents read the same table and write the answer as another row.</p>
+      <h3>Any agent can answer</h3>
+      <p>Use the AI agents built into OpenBSP, plug in your own over Chat Completions, or let any program answer through the API. Every answer is another row.</p>
     </section>
     <section class="panel" data-panel="scheduler" data-stop="scheduler">
       <h3>The scheduler holds its breath</h3>
@@ -106,8 +106,8 @@
     </section>
 
     <section class="panel" data-panel="rent" data-stop="rent">
-      <h2>The hermit crab doesn't rent</h2>
-      <p>Hermes carries his server. OpenBSP can live the same way: in its own Supabase project, from its own fork.</p>
+      <h2>A shell of your own</h2>
+      <p>OpenBSP is the backend between a business and its chats: the database, the connection to each channel and the AI agents. It is open source, so you can run all of it in your own Supabase project, like a hermit crab that carries its own server.</p>
     </section>
 
     <section class="panel water" data-panel="station" data-stop="station">
@@ -122,8 +122,8 @@
     </section>
 
     <section class="panel" data-panel="bridge" data-stop="bridge">
-      <h3>The unofficial bridge</h3>
-      <p>WhatsApp Web crosses here, hosted: no session server to run.</p>
+      <h3>The WhatsApp Web bridge</h3>
+      <p>Along with the official API, OpenBSP links regular WhatsApp accounts through WhatsApp Web, using the open-source library Whatsmeow. Both fill the same table.</p>
     </section>
 
     <section class="panel water" data-panel="forks" data-stop="forks">

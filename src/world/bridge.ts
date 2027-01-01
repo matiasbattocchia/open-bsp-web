@@ -1,4 +1,4 @@
-// The unofficial bridge: a gorge between the station and the coral, and a rope bridge that bottles cross by themselves.
+// The WhatsApp Web bridge: a gorge between the station and the coral, and a rope bridge that bottles cross by themselves.
 import { clamp, make, noise } from "../px/bmp.ts";
 import { R } from "../px/palette.ts";
 import * as D from "../art/deep.ts";

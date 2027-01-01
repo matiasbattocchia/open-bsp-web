@@ -2,7 +2,7 @@
 import { clamp, lerp, smooth, span } from "../px/bmp.ts";
 import { cycle, setAtmosphere } from "../px/palette.ts";
 import { MAIN, Screen, drawSea, drawSky, drawSun, drawSurface, drawWater, type View } from "../px/screen.ts";
-import { drawHermes, rest, FX, FY } from "../hermes.ts";
+import { drawCrab, rest, FX, FY } from "../crab.ts";
 import { layout, AB, WL, type Sizes } from "./layout.ts";
 import { journey } from "./journey.ts";
 import { World, reflect } from "./world.ts";
@@ -56,13 +56,13 @@ export function makeFilm(W: number, H: number, wide: boolean, sizes: Sizes, coun
     if (v.wl < H) drawWater(s, v, 620, clamp(1 - span(v.cy, 500, 1000)));
     Reef.depths(w); Reef.life(w);
     cliff(w); Beach.beach(w); hoist(w); Reef.reef(w); Deep.station(w); Shore.harbour(w); Shore.island(w);
-    const pose = act(w, rest()), him = drawHermes(pose, t), c = w.crab; w.main();
+    const pose = act(w, rest()), him = drawCrab(pose, t), c = w.crab; w.main();
     if (c.y === 0 && c.x < L.edge)
       reflect(w, him, Math.round(c.x) - FX, Math.round(c.y) - 22, 58, (k) => k >= SKY && k < SKY + 16);
     Shore.flight(w, J.at);
     w.main();
     s.blit(him, Math.round(c.x) - FX, Math.round(c.y) - FY);
-    w.hot("hermes", c.x - 18, c.y - 42, 36, 42);
+    w.hot("crab", c.x - 18, c.y - 42, 36, 42);
     around(w, WL);
     Beach.beachFront(w);
     Reef.reefFront(w);
