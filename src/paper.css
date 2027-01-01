@@ -13,6 +13,7 @@ body { overflow-x: hidden; }
 [data-scene="reef"] { --wide: url("./still/reef-wide.png"); --tall: url("./still/reef-tall.png"); }
 [data-scene="harbour"] { --wide: url("./still/harbour-wide.png"); --tall: url("./still/harbour-tall.png"); }
 [data-scene="tide"] { --wide: url("./still/tide-wide.png"); --tall: url("./still/tide-tall.png"); --rows: 156; }
+[data-scene="bridge"] { --wide: url("./still/bridge-wide.png"); --tall: url("./still/bridge-tall.png"); }
 @media (max-width: 1139px) {
   .place { background: var(--tall) 50% 0 / calc(var(--p) * 130) 100% repeat-x; }
   [data-scene="harbour"] { --rows: 128; }

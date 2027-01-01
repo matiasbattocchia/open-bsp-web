@@ -9,6 +9,7 @@ export const SCENES: Record<string, { wide: Strip; tall: Strip }> = {
   reef: { wide: ["agents", 122, 140], tall: ["agents", 110, 140] }, // privacy: where the messages are kept
   harbour: { wide: ["harbour", 14, 140], tall: ["fly", 0, 128] }, // terms: a port, at night
   tide: { wide: ["wa", 90, 156], tall: ["wa", 104, 140] }, // refunds: the hut where the sea brings bottles back
+  bridge: { wide: ["bridge", 112, 140], tall: ["bridge", 116, 140] }, // acceptable use: a crossing with handrails
 };
 const HIGH = { wide: 300, tall: 282 }, SINK = 18;
 /** #140a28, the page, as a little-endian pixel. */

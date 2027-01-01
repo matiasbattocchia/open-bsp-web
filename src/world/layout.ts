@@ -135,7 +135,7 @@ export function layout(W: number, H: number, wide: boolean, z: Sizes) {
   put("free", wide ? Math.max(pier + 70, home + Math.round(W * 0.64) + 24) : pier + 6, GI - over - (short ? 4 : 14) - z.free.h);
   put("pro", b.free.x + z.free.w + (wide ? 96 : 60 + more), GI - over - (short ? 4 : 14) - z.pro.h);
   const end = b.pro.x + z.pro.w + (wide ? 70 : 40 + more);
-  put("foot", wide ? end + 60 : end + 6, WL + (wide ? 34 : short ? 20 : 30));
+  put("foot", wide ? end + 60 : end + 6, WL + (wide ? (H < 240 ? 22 : 34) : short ? 14 : 30));
   // the ropeway: masts beside the posts, then a pulley at the cliff
   const masts = [
     hut[0] + (wide ? 134 : 132),

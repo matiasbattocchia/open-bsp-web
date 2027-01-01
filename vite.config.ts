@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = import.meta.dirname;
-const PAGES = ["", "pricing", "terms", "privacy-policy", "refund-policy"];
+const PAGES = ["", "pricing", "terms", "privacy-policy", "refund-policy", "acceptable-use"];
 
 /** {{>name}} is src/parts/name.html; {{stars}} and {{forks}} are the counts of open-bsp-api on GitHub. */
 function parts(): Plugin {
