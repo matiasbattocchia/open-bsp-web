@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "tsc",
+    "deploy:api": "wrangler deploy -c workers/api/wrangler.jsonc",
     "bake": "node src/still/bake.mjs"
   },
   "devDependencies": {

@@ -1,0 +1,13 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "open-bsp-api",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-17",
+  "routes": [{ "pattern": "api.openbsp.dev", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  // Requests carry people's tokens and keys: nothing of them is logged.
+  "observability": { "enabled": false },
+  // The token ChatGPT's plugin portal gives to check the domain. Public: it is served as it is.
+  "vars": { "OPENAI_CHALLENGE": "" }
+}

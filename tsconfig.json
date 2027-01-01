@@ -3,5 +3,5 @@
     "target": "ES2022", "lib": ["ES2023", "DOM", "DOM.Iterable"], "module": "ESNext", "moduleResolution": "bundler",
     "types": ["node", "vite/client"], "strict": true, "noEmit": true, "allowImportingTsExtensions": true, "skipLibCheck": true
   },
-  "include": ["src", "vite.config.ts"]
+  "include": ["src", "workers", "vite.config.ts"]
 }
