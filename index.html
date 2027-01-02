@@ -6,13 +6,78 @@
   <title>OpenBSP: open-source API and MCP server for WhatsApp, Instagram and TikTok</title>
   <meta name="description" content="One API, MCP server, CLI and web app for WhatsApp, Instagram and TikTok. Every message is a row in Postgres. Self-hosted on Supabase, or hosted at web.openbsp.dev." />
   <meta name="theme-color" content="#1c1450" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://openbsp.dev/" />
-  <meta property="og:title" content="OpenBSP: open-source API and MCP server for WhatsApp, Instagram and TikTok" />
   <meta property="og:description" content="Every message is a row in Postgres. Self-hosted on Supabase, or hosted at web.openbsp.dev." />
-  <meta property="og:image" content="https://openbsp.dev/share.png" />
-  <meta name="twitter:card" content="summary_large_image" />
   {{>icon}}
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://openbsp.dev/#site",
+   "name": "OpenBSP",
+   "url": "https://openbsp.dev/",
+   "publisher": {
+    "@id": "https://openbsp.dev/#org"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://openbsp.dev/#org",
+   "name": "OpenBSP",
+   "url": "https://openbsp.dev/",
+   "logo": "https://openbsp.dev/bernardo.png",
+   "email": "support@openbsp.dev",
+   "founder": {
+    "@type": "Person",
+    "name": "Matías Battocchia",
+    "url": "https://github.com/matiasbattocchia"
+   },
+   "sameAs": [
+    "https://github.com/matiasbattocchia/open-bsp-api",
+    "https://www.instagram.com/openbsp/",
+    "https://www.tiktok.com/@openbsp"
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "OpenBSP",
+   "url": "https://openbsp.dev/",
+   "image": "https://openbsp.dev/share.png",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "description": "Open-source API, MCP server, CLI and web app for WhatsApp, Instagram and TikTok, on Postgres and Supabase.",
+   "license": "https://unlicense.org/",
+   "publisher": {
+    "@id": "https://openbsp.dev/#org"
+   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Free",
+     "price": "0",
+     "priceCurrency": "USD",
+     "url": "https://openbsp.dev/pricing/"
+    },
+    {
+     "@type": "Offer",
+     "name": "Pro",
+     "price": "9",
+     "priceCurrency": "USD",
+     "url": "https://openbsp.dev/pricing/",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "9",
+      "priceCurrency": "USD",
+      "unitText": "month",
+      "billingDuration": "P1M"
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>

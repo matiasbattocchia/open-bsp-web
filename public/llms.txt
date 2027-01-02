@@ -1,0 +1,38 @@
+# OpenBSP
+
+> Open-source API, MCP server, CLI and web app for WhatsApp, Instagram and TikTok. Every message is a row in Postgres. Self-hosted on Supabase, or hosted at web.openbsp.dev.
+
+OpenBSP is the backend between a business and its chats: database, channels and AI agents. To send a message, insert a row in `messages`; what arrives becomes another row. It is multi-tenant: each organization has its own accounts, members, roles and API keys.
+
+- Hosted API: `https://api.openbsp.dev` (PostgREST at `/rest/v1`). Each request sends two headers: `apikey`, the publishable key, and `api-key`, the organization's secret key.
+- Hosted MCP server: `https://api.openbsp.dev/mcp`, over Streamable HTTP. Sign in with OAuth, or send an `api-key` header.
+- In Claude Code: `claude mcp add --transport http openbsp https://api.openbsp.dev/mcp`
+- CLI: `npx @openbsp/cli login`
+- There is no SDK of its own: the Supabase client libraries work with it.
+- License: Unlicense. Self-hosting has no plan and no limits.
+- What each channel supports, and what is still to come on the hosted version, is in the README's first table and the notes under it.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/matiasbattocchia/open-bsp-api/main/README.md): quickstart for the API, MCP server, CLI, plugin and n8n; self-hosting; each channel's setup; architecture
+- [Integration guide](https://raw.githubusercontent.com/matiasbattocchia/open-bsp-api/main/INTEGRATING.md): connect your customers' WhatsApp numbers from a link, then read and send their messages
+- [Authentication](https://raw.githubusercontent.com/matiasbattocchia/open-bsp-api/main/AUTH.md): which header goes where, for the REST API and the Edge Functions
+- [OpenAPI description](https://raw.githubusercontent.com/matiasbattocchia/open-bsp-api/main/openapi.json): every table and function of the REST API
+- [Changelog](https://raw.githubusercontent.com/matiasbattocchia/open-bsp-api/main/CHANGELOG.md): what changed between versions of the API
+- [CLI](https://raw.githubusercontent.com/matiasbattocchia/open-bsp-api/main/cli/README.md): read, answer, publish and call the API from a terminal
+- [Claude Code plugin](https://raw.githubusercontent.com/matiasbattocchia/open-bsp-api/main/plugin/README.md): setup, permissions and the inbox inside Claude Code
+- [Examples](https://raw.githubusercontent.com/matiasbattocchia/open-bsp-api/main/examples/README.md): the Supabase client library against OpenBSP
+
+## Website
+
+- [Home](https://openbsp.dev/): what OpenBSP does
+- [Pricing](https://openbsp.dev/pricing/): Free, and Pro at $9 a month, for the hosted version
+- [Web app](https://web.openbsp.dev): inbox, contacts, AI agents and connected accounts
+- [5 Supabase patterns](https://openbsp.dev/blog/supabase-patterns/): row-level security, triggers, JSON merging and deployment, from building OpenBSP
+
+## Optional
+
+- [Web app's code](https://github.com/matiasbattocchia/open-bsp-ui): React and Tailwind
+- [n8n nodes](https://github.com/matiasbattocchia/n8n-nodes-openbsp): trigger on messages and send them from n8n
+- [WhatsApp Web bridge](https://github.com/matiasbattocchia/open-bsp-whatsmeow): links regular WhatsApp accounts, built on Whatsmeow
+- [Terms](https://openbsp.dev/terms/), [Privacy](https://openbsp.dev/privacy-policy/), [Refunds](https://openbsp.dev/refund-policy/) and [Acceptable use](https://openbsp.dev/acceptable-use/) of the hosted version
