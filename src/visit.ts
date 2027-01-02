@@ -51,7 +51,12 @@ export function visit({ now, still, canvas, stage, parked, film, stopOf, repaint
   settle();
   document.addEventListener("click", (e) => {
     const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]'), at = a && film().J.stop[a.hash.slice(1)];
-    if (at == null || still.matches) return;
+    if (at == null) return;
+    if (still.matches) { // a stop may share the plate of the next one
+      const plate = stage.querySelector(`.plate > [data-stop="${a!.hash.slice(1)}"]:not([inert])`)?.parentElement;
+      if (plate) { e.preventDefault(); plate.scrollIntoView(); }
+      return;
+    }
     e.preventDefault(); goTo(at, Math.abs(at - now.p) < 4);
   });
   // a panel out of sight comes into view when the keyboard reaches it
