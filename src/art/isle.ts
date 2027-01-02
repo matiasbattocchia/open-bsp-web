@@ -249,14 +249,6 @@ const oven = make(24, 18, (b) => {
   for (let x = 0; x < 24; x++) { b.del(x, 16); b.del(x, 17); }
   b.outline(true);
 });
-const bougainvillea = make(48, 60, (b) => {
-  for (const [x, y, rx, ry] of [[15, 15, 13, 7], [26, 11, 11, 7], [33, 18, 9, 8], [38, 28, 6, 8], [40, 39, 4, 7], [39, 49, 2.6, 6]])
-    b.ell(x, y, rx, ry, (i, j) => {
-      const u = (j - y) / ry, lit = 3.2 - u * 1.3 - ((i - x) / rx) * 0.7 + (bay(i, j) - 0.5) * 1.1, bloom = noise(i / 2.6, j / 2.2, 21) + hash(i, j, 21) * 0.16;
-      return bloom > 0.5 ? coral[clamp(Math.floor(lit + 0.6), 2, 5)] : leaf[clamp(Math.floor(lit), 1, 4)];
-    });
-  b.outline(true);
-});
 
 /** His own place: the server shell grown into a house. */
 export const house = make(118, 122, (b) => {
@@ -289,7 +281,7 @@ export const house = make(118, 122, (b) => {
     b.put(71 + i * 3, 99 + (i & 1), [coral[4], lamp[2], violet[4]][i % 3]);
   }
   b.outline(true); b.rect(8, 116, 102, 4, wood[2]); b.hl(8, 116, 102, wood[4]);
-  // a garden on the roof: the hornero's mud oven in the grass, and a bougainvillea over the edge
+  // a garden on the roof: the hornero's mud oven in the grass
   b.blit(oven, 24, 13);
   for (let x = 9; x < 108; x++) {
     const h = 2 + noise(x / 3, 1, 8) * 4 + (hash(x, 2, 8) > 0.72 ? 3 : 0), d = 5 + noise(x / 4, 3, 8) * 3;
@@ -303,7 +295,6 @@ export const house = make(118, 122, (b) => {
       if (k % 3 === 1) b.put(X + (k & 1 ? 1 : -1), 32 + k, leaf[3]);
     }
   for (const [x, c] of [[15, lamp[2]], [52, white[3]], [59, lamp[2]], [66, white[3]]]) { b.put(x, 23, c); b.hl(x - 1, 24, 3, c); b.put(x, 25, c); b.put(x, 24, tang[3]); }
-  b.blit(bougainvillea, 68, 10);
 });
 export const tank = (level: number) => make(54, 64, (b) => { // the project: a cistern in three drums
   for (let k = 2; k >= 0; k--) {
