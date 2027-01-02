@@ -165,6 +165,8 @@ export function layout(W: number, H: number, wide: boolean, z: Sizes) {
     more,
     short,
     hut,
+    /** The posts hold the boards for their logos, which are images of the page. */
+    plated: true,
     tents,
     edge,
     down,

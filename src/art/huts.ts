@@ -44,7 +44,7 @@ const plate = (b: Bmp, x: number, y: number) => {
 export const PLATE = [[41, 62], [45, 74], [37, 60]] as const;
 
 /** Bottle post: a stilt hut with a crane and a net. */
-export const bottlePost = make(120, 150, (b) => {
+export const bottlePost = (plated: boolean) => make(120, 150, (b) => {
   stilts(b, [20, 46, 74, 96], 112, 38); b.line(22, 146, 48, 118, wood[1], 2); b.line(76, 118, 98, 146, wood[1], 2);
   planks(b, 24, 58, 72, 52, wood, 6, false, 3); b.vl(24, 58, 52, wood[1]); b.vl(95, 58, 52, wood[0]);
   b.rect(12, 108, 98, 5, wood[3]);
@@ -61,7 +61,7 @@ export const bottlePost = make(120, 150, (b) => {
     b.vl(x, 69, 17, teal[4]);
     for (let j = 71; j < 85; j += 3) b.hl(x, j, 4, teal[2]);
   }
-  plate(b, PLATE[0][0], PLATE[0][1]);
+  if (plated) plate(b, PLATE[0][0], PLATE[0][1]);
   b.rect(28, 86, 11, 22, teal[2]);
   b.vl(28, 86, 22, teal[3]);
   b.put(36, 97, lamp[2]);
@@ -71,7 +71,7 @@ export const bottlePost = make(120, 150, (b) => {
   b.outline(true);
 });
 /** Parrot tower: a round light with perches. */
-export const parrotTower = make(112, 190, (b) => {
+export const parrotTower = (plated: boolean) => make(112, 190, (b) => {
   const cx = 56; b.ball(cx, 188, 46, 16, rock); b.ball(30, 186, 18, 10, rock); b.rect(0, 186, 112, 4, 0);
   for (let y = 44; y < 182; y++) {
     const u = (y - 44) / 138, half = Math.round(lerp(17, 27, u ** 1.4));
@@ -100,7 +100,7 @@ export const parrotTower = make(112, 190, (b) => {
     [cx - 6, 7]
   ], (x) => violet[clamp(3 - Math.floor((x - cx + 10) / 9), 0, 4)]);
   b.ball(cx, 5, 3, 3, lamp);
-  plate(b, PLATE[1][0], PLATE[1][1]);
+  if (plated) plate(b, PLATE[1][0], PLATE[1][1]);
   b.rect(cx - 7, 156, 14, 26, violet[1]);
   b.ell(cx - 0.5, 156, 7, 6, violet[1]);
   b.rect(cx - 5, 158, 10, 24, violet[3]);
@@ -115,7 +115,7 @@ export const parrotTower = make(112, 190, (b) => {
   b.outline(true);
 });
 /** Paper-plane tower: a lattice with a launching ramp and an awning. */
-export const planeTower = make(130, 170, (b) => {
+export const planeTower = (plated: boolean) => make(130, 170, (b) => {
   for (const [x, dir] of [[24, 1], [84, -1]])
     for (let y = 86; y < 170; y++) {
       const xx = x + Math.round(((y - 86) / 84) * -10 * dir);
@@ -131,7 +131,7 @@ export const planeTower = make(130, 170, (b) => {
     b.hl(a, y1, c - a + 2, wood[5]);
   }
   b.rect(10, 82, 98, 6, wood[3]); b.hl(10, 82, 98, wood[5]); b.hl(10, 87, 98, wood[0]);
-  planks(b, 20, 50, 58, 32, wood, 6, true, 8); plate(b, PLATE[2][0], PLATE[2][1] - 6 + 0);
+  planks(b, 20, 50, 58, 32, wood, 6, true, 8); if (plated) plate(b, PLATE[2][0], PLATE[2][1] - 6 + 0);
   // awning in three stripes
   for (let y = 0; y < 18; y++)
     for (let x = 0; x < 78; x++) {

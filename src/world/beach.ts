@@ -142,7 +142,7 @@ export function beach(w: World) {
   s.blit(sandB, -20, -A.UP, false, 0, 0, cut + 20);
   surf(w, cut - 4);
   // the posts stand in the shallows
-  const sprites = [H.bottlePost, H.parrotTower, H.planeTower];
+  const sprites = [H.bottlePost, H.parrotTower, H.planeTower].map((post, i) => w.keep("post" + i, () => post(L.plated)));
   sprites.forEach((b, i) => { if (w.sees(L.hut[i] - 20, 180)) reflect(w, b, L.hut[i], -12, 40, wetSand); });
   for (const m of L.masts)
     if (w.sees(m - 10, 30)) {

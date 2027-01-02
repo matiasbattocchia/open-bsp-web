@@ -20,6 +20,7 @@ export function scene(name: string, W: number, wide: boolean) {
   const cut = wide ? "wide" : "tall", [stop, top, rows] = SCENES[name][cut], H = HIGH[cut];
   const film = makeFilm(W, H, wide, FALLBACK(wide), { stars: 761, forks: 375 });
   for (const b of Object.values(film.L.b)) b.x = -99999;
+  film.L.plated = false;
   const out = new Uint32Array(W * rows);
   const draw = (t: number) => {
     film.frame(film.J.stop[stop], t);
